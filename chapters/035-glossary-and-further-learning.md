@@ -70,3 +70,23 @@ You are ready to build a small Mongoose-backed feature when you can:
 - [MongoDB Node.js Driver](https://www.mongodb.com/docs/drivers/node/current/)
 
 Check documentation for the version pinned by your application; APIs and defaults can change between major releases.
+
+## Exercises
+
+1. Explain the difference between a schema and a model.
+2. Which Mongoose feature loads documents referenced by ObjectId paths?
+3. Why should you use a dedicated test database?
+
+### Answers
+
+1. A schema describes paths, types, and behavior; a model is compiled from the schema and provides constructors and database operations.
+2. `populate()`.
+3. Tests may create, change, or delete data, so isolating them protects real records and makes results reproducible.
+
+## Challenge: explain your data model
+
+Choose a small app such as a recipe book. Write a short plan naming two collections, one embedded field, one reference, and one query that should have an index. Explain why each choice fits the app's access patterns.
+
+### Solution example
+
+For a recipe app, store each recipe in `recipes` with an embedded bounded ingredient list because ingredients are normally read with the recipe. Reference the recipe's creator with an ObjectId because a user owns many recipes and has an independent profile lifecycle. Add an index such as `{ creatorId: 1, createdAt: -1 }` to support a creator's recent recipe list. Verify the index with realistic queries before production.
